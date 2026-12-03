@@ -16,7 +16,7 @@ window.PORTFOLIO_DATA = {
     reactionsEnabled: "1",
     emitMetadata: "0",
     inputPosition: "top",
-    theme: "preferred_color_scheme",
+    theme: "noborder_light",
     lang: "en",
     loading: "lazy",
   },
@@ -26,9 +26,9 @@ window.PORTFOLIO_DATA = {
     name: "Abdul Mateen",
     role: "CS Student & Full-Stack Web Builder",
     status: "Learning & shipping",
-    // Drop your photo URL or local path (e.g. "./assets/avatar.png").
+    // Drop your photo URL or local path (e.g. "./assets/avatar.webp").
     // Leave "" to display the built-in illustrated character portrait.
-    avatarUrl: "./assets/avatar.png",
+    avatarUrl: "./assets/avatar.webp",
     headline:
       "Building small things on the web, breaking them, and learning as I go.",
     bio: "Hey, I'm Abdul Mateen — a CS student turning rough ideas into working web apps. Most of what I know comes from shipping projects, watching some fail, and fixing what breaks.",
@@ -296,7 +296,7 @@ window.PORTFOLIO_DATA = {
     email: "amdevbuilds@gmail.com",
     twitterHandle: "@amdevbuilds",
     twitterUrl: "https://x.com/amdevbuilds",
-    githubHandle: "@MateenSohail-coder",
-    githubUrl: "https://github.com/MateenSohail-coder",
+    githubHandle: "@amdevbuilds",
+    githubUrl: "https://github.com/amdevbuilds",
   },
 };
