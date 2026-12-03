@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdul Mateen — Portfolio</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lightweight GSAP Core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- External Data File -->
+  <script src="./data.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Sour Gummy"', '"Space Grotesk"', 'sans-serif'],
+            sans: ['"Sour Gummy"', '"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ink: '#1F1E26',
+            muted: '#5A5866',
+            indiePink: '#FF90E8',
+            indieYellow: '#FFC900',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100dvh;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #EFE7D3;
+      color: #1F1E26;
+      font-family: 'Sour Gummy', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* ================================================================
+       BUTTERY 60FPS CLAYMORPHISM (GPU-FRIENDLY, ZERO BACKDROP BLUR)
+       ================================================================ */
+    .clay-card {
+      background-color: #FFFDF9;
+      border-radius: 22px;
+      box-shadow:
+        0 10px 22px -10px rgba(31, 30, 38, 0.12),
+        inset 3px 3px 7px rgba(255, 255, 255, 0.9),
+        inset -3px -3px 7px rgba(31, 30, 38, 0.05);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    .clay-hover:hover {
+      transform: translate3d(0, -3px, 0);
+      box-shadow:
+        0 14px 26px -10px rgba(31, 30, 38, 0.16),
+        inset 3px 3px 8px rgba(255, 255, 255, 0.95),
+        inset -3px -3px 7px rgba(31, 30, 38, 0.06);
+    }
+
+    .clay-solid {
+      border-radius: 22px;
+      box-shadow:
+        0 10px 22px -10px rgba(31, 30, 38, 0.15),
+        inset 4px 4px 9px rgba(255, 255, 255, 0.58),
+        inset -4px -4px 9px rgba(31, 30, 38, 0.08);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    .clay-solid.clay-hover:hover {
+      transform: translate3d(0, -4px, 0);
+      box-shadow:
+        0 16px 28px -10px rgba(31, 30, 38, 0.2),
+        inset 4px 4px 10px rgba(255, 255, 255, 0.68),
+        inset -4px -4px 10px rgba(31, 30, 38, 0.09);
+    }
+
+    /* 3D Claymorphism Frame for EVERY Picture / Avatar / Logo */
+    .clay-photo-frame {
+      border-radius: 24px;
+      padding: 8px;
+      background-color: #FFFFFF;
+      box-shadow:
+        0 14px 28px -10px rgba(31, 30, 38, 0.18),
+        0 4px 10px -4px rgba(31, 30, 38, 0.08),
+        inset 5px 5px 10px rgba(255, 255, 255, 0.95),
+        inset -5px -5px 10px rgba(31, 30, 38, 0.09);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .clay-photo-frame:hover {
+      transform: translate3d(0, -3px, 0) scale(1.015);
+    }
+
+    .clay-well {
+      background-color: rgba(255, 255, 255, 0.68);
+      border-radius: 16px;
+      box-shadow:
+        inset 3px 3px 7px rgba(31, 30, 38, 0.08),
+        inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+    }
+
+    .clay-btn {
+      border-radius: 14px;
+      box-shadow:
+        0 6px 14px -6px rgba(31, 30, 38, 0.18),
+        inset 3px 3px 6px rgba(255, 255, 255, 0.65),
+        inset -3px -3px 6px rgba(31, 30, 38, 0.09);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+      cursor: pointer;
+    }
+    .clay-btn:hover {
+      transform: translate3d(0, -2px, 0);
+      box-shadow:
+        0 10px 18px -6px rgba(31, 30, 38, 0.22),
+        inset 3px 3px 7px rgba(255, 255, 255, 0.78),
+        inset -3px -3px 6px rgba(31, 30, 38, 0.1);
+    }
+    .clay-btn:active {
+      transform: translate3d(0, 0, 0) scale(0.96);
+    }
+
+    /* ================================================================
+       ANIMATED ACTION & PORTFOLIO ICONS (PURE GPU CSS — ZERO LAG)
+       ================================================================ */
+    @keyframes iconFloat {
+      0%, 100% { transform: translate3d(0, 0px, 0); }
+      50%      { transform: translate3d(0, -2.5px, 0); }
+    }
+    @keyframes iconPulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.08); }
+    }
+    @keyframes iconWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25%      { transform: rotate(-7deg); }
+      75%      { transform: rotate(7deg); }
+    }
+    @keyframes iconSpinSlow {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .anim-float { animation: iconFloat 2.8s ease-in-out infinite; }
+    .anim-pulse { animation: iconPulse 2.4s ease-in-out infinite; }
+    .anim-spin-slow { animation: iconSpinSlow 14s linear infinite; }
+
+    .icon-ext { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .group:hover .icon-ext, a:hover .icon-ext, button:hover .icon-ext {
+      transform: translate3d(2.5px, -2.5px, 0) scale(1.08);
+    }
+
+    .icon-min { transition: transform 0.22s ease; }
+    button:hover .icon-min { transform: scale(0.86) rotate(-10deg); }
+
+    .icon-arrow-r { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    button:hover .icon-arrow-r, a:hover .icon-arrow-r {
+      transform: translate3d(4px, 0, 0);
+    }
+
+    .icon-chat { transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    button:hover .icon-chat { transform: scale(1.15) rotate(-7deg); }
+
+    .icon-folder { transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    button:hover .icon-folder { transform: translate3d(0, -2.5px, 0) scale(1.12); }
+
+    .icon-reply { transition: transform 0.2s ease; }
+    button:hover .icon-reply { transform: translate3d(-3px, 0, 0); }
+
+    .icon-pop { transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .clay-card:hover .icon-pop, .clay-solid:hover .icon-pop, a:hover .icon-pop, button:hover .icon-pop {
+      transform: scale(1.14) rotate(-4deg);
+    }
+
+    /* ================================================================
+       TOP STORY PROGRESS BAR (DESKTOP ONLY) + SAME-ROW SCENE & WALKER
+       ================================================================ */
+    #story-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      z-index: 45;
+      background-color: rgba(255, 253, 249, 0.96);
+      border-bottom: 1px solid rgba(31, 30, 38, 0.08);
+      display: none;
+      align-items: center;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 768px) {
+      #story-bar {
+        display: flex;
+      }
+    }
+
+    .story-scene {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
+      opacity: 0.45;
+      color: #5A5866;
+      flex-shrink: 0;
+    }
+    .story-seg:hover .story-scene {
+      opacity: 0.9;
+      transform: translate3d(0, -1px, 0) scale(1.06);
+    }
+    .story-seg.is-current .story-scene {
+      opacity: 1;
+      color: #1F1E26;
+      transform: scale(1.06);
+    }
+    .story-seg.is-visited .story-scene {
+      opacity: 0.8;
+      color: #1F1E26;
+    }
+
+    #walker-lane {
+      position: relative;
+      height: 44px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    #walker-wrap {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      width: 28px;
+      height: 32px;
+      pointer-events: none;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      z-index: 3;
+    }
+
+    #walker-flip {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.16s ease;
+    }
+
+    /* Smooth natural walking cycle (not too fast, not too slow) */
+    @keyframes legSwingA {
+      0%, 100% { transform: rotate(-24deg); }
+      50%      { transform: rotate(24deg); }
+    }
+    @keyframes legSwingB {
+      0%, 100% { transform: rotate(24deg); }
+      50%      { transform: rotate(-24deg); }
+    }
+    @keyframes armSwingA {
+      0%, 100% { transform: rotate(22deg); }
+      50%      { transform: rotate(-22deg); }
+    }
+    @keyframes armSwingB {
+      0%, 100% { transform: rotate(-22deg); }
+      50%      { transform: rotate(22deg); }
+    }
+    @keyframes walkBob {
+      0%, 100% { transform: translate3d(0, 0px, 0); }
+      50%      { transform: translate3d(0, -2.5px, 0); }
+    }
+
+    .walker-limb {
+      transform-box: fill-box;
+      transform-origin: top center;
+    }
+
+    #walker-wrap.is-walking #walker-svg {
+      animation: walkBob 0.24s ease-in-out infinite;
+    }
+    #walker-wrap.is-walking #walker-pose-stand {
+      display: none;
+    }
+    #walker-wrap:not(.is-walking) #walker-pose-walk {
+      display: none;
+    }
+    #walker-wrap.is-walking #w-leg-l {
+      animation: legSwingA 0.48s ease-in-out infinite;
+    }
+    #walker-wrap.is-walking #w-leg-r {
+      animation: legSwingB 0.48s ease-in-out infinite;
+    }
+    #walker-wrap.is-walking #w-arm-l {
+      animation: armSwingA 0.48s ease-in-out infinite;
+    }
+    #walker-wrap.is-walking #w-arm-r {
+      animation: armSwingB 0.48s ease-in-out infinite;
+    }
+
+    /* ================================================================
+       FULL-SCREEN 100DVH STAGE & ZERO-LAG RESPONSIVE PANELS
+       ================================================================ */
+    #stage {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .page-panel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      contain: layout style paint;
+      will-change: transform, opacity;
+    }
+
+    .page-panel.is-active {
+      display: flex;
+      z-index: 10;
+    }
+
+    /* Mobile-safe & short-screen-safe scroll container: NEVER locks or clips top content */
+    .panel-scroll {
+      position: relative;
+      z-index: 2;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      display: block;
+      padding-top: 66px;     /* Clearance below top Prev/Next buttons on mobile (story bar hidden) */
+      padding-bottom: 118px; /* Clearance above bigger bottom dock */
+      padding-left: 16px;
+      padding-right: 16px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(31, 30, 38, 0.2) transparent;
+    }
+
+    @media (min-width: 768px) {
+      .panel-scroll {
+        padding-top: 116px;  /* Clearance below top story bar + Prev/Next buttons */
+        padding-bottom: 122px;
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .panel-scroll {
+        padding-top: 112px;
+        padding-left: 48px;
+        padding-right: 48px;
+      }
+    }
+
+    .panel-scroll::-webkit-scrollbar { width: 6px; }
+    .panel-scroll::-webkit-scrollbar-track { background: transparent; }
+    .panel-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(31, 30, 38, 0.18);
+      border-radius: 9999px;
+    }
+
+    /* Clean Solid Section Backgrounds Matching Bottom Buttons (Zero Pattern / Zero Floating Shapes) */
+    .bg-intro     { background-color: #EFE7D3; }
+    .bg-graveyard { background-color: #D8E3FA; }
+    .bg-product   { background-color: #FF90E8; }
+    .bg-skills    { background-color: #F7DFC4; }
+    .bg-contact   { background-color: #CFECE0; }
+
+    /* ================================================================
+       TOP-LEFT "PREV" & TOP-RIGHT "NEXT" FLOATING BUTTONS
+       ================================================================ */
+    .page-nav-btn {
+      position: fixed;
+      top: 12px;
+      z-index: 42;
+      border: 2px solid rgba(31, 30, 38, 0.16);
+      border-radius: 14px;
+      background-color: #FFFDF9;
+      color: #1F1E26;
+      padding: 6px 11px;
+      box-shadow:
+        0 8px 18px -6px rgba(31, 30, 38, 0.16),
+        inset 2px 2px 6px rgba(255, 255, 255, 0.9),
+        inset -2px -2px 6px rgba(31, 30, 38, 0.05);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+      max-width: calc(46vw);
+    }
+
+    #prev-tab-btn { left: 12px; }
+    #next-tab-btn { right: 12px; }
+
+    .page-nav-btn:hover {
+      transform: translate3d(0, -2px, 0);
+      box-shadow:
+        0 12px 22px -6px rgba(31, 30, 38, 0.22),
+        inset 2px 2px 6px rgba(255, 255, 255, 0.95);
+    }
+
+    @media (min-width: 768px) {
+      .page-nav-btn {
+        top: 72px;
+        border-radius: 16px;
+        padding: 7px 14px;
+      }
+      #prev-tab-btn { left: 24px; }
+      #next-tab-btn { right: 24px; }
+    }
+
+    /* ================================================================
+       BIGGER, EASILY VISIBLE BOTTOM STICKY HALF-CUT TAB BUTTONS
+       ================================================================ */
+    #bottom-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 6px;
+      padding: 0 8px;
+      pointer-events: none;
+    }
+
+    .dock-tab {
+      pointer-events: auto;
+      flex: 1 1 0;
+      max-width: 196px;
+      min-width: 0;
+      height: 82px;
+      padding: 14px 12px 24px;
+      border: 2px solid rgba(31, 30, 38, 0.08);
+      border-bottom: none;
+      border-radius: 24px 24px 0 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #1F1E26;
+      opacity: 0.92;
+      /* Inactive tabs sit slightly tucked down */
+      transform: translate3d(0, 14px, 0);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, opacity 0.2s ease, border-color 0.2s ease;
+      box-shadow:
+        0 -6px 16px -6px rgba(31, 30, 38, 0.14),
+        inset 3px 4px 8px rgba(255, 255, 255, 0.72),
+        inset -3px 0 8px rgba(31, 30, 38, 0.06);
+      will-change: transform;
+      position: relative;
+    }
+
+    .dock-tab svg {
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .dock-tab::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      width: 30px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: #1F1E26;
+      transform: translateX(-50%) scaleX(0.3);
+      opacity: 0;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+
+    .dock-tab:hover {
+      opacity: 1;
+      transform: translate3d(0, 5px, 0);
+    }
+    .dock-tab:hover svg {
+      transform: scale(1.12) rotate(-6deg);
+    }
+
+    /* Active Bottom Button: Pops UP with bold outline, crisp shadow, and active pill */
+    .dock-tab.is-active {
+      opacity: 1;
+      transform: translate3d(0, 0px, 0);
+      border-color: #1F1E26;
+      box-shadow:
+        0 -12px 26px -6px rgba(31, 30, 38, 0.25),
+        inset 3px 5px 10px rgba(255, 255, 255, 0.92),
+        inset -3px 0 8px rgba(31, 30, 38, 0.06);
+      z-index: 2;
+    }
+
+    .dock-tab.is-active::before {
+      transform: translateX(-50%) scaleX(1);
+      opacity: 1;
+    }
+
+    .dock-tab.is-active svg {
+      animation: iconWiggle 1.8s ease-in-out infinite;
+    }
+
+    @media (max-width: 639px) {
+      #bottom-dock {
+        gap: 4px;
+        padding: 0 4px;
+      }
+      .dock-tab {
+        height: 76px;
+        padding: 13px 2px 18px;
+        border-radius: 18px 18px 0 0;
+        flex-direction: column;
+        gap: 3px;
+        transform: translate3d(0, 12px, 0);
+      }
+      .dock-tab:hover {
+        transform: translate3d(0, 5px, 0);
+      }
+      .dock-tab.is-active {
+        transform: translate3d(0, 0px, 0);
+      }
+    }
+
+    /* ================================================================
+       TREE-LIKE NESTED COMMENT CONNECTOR LINES
+       ================================================================ */
+    .comment-children {
+      position: relative;
+      margin-left: 14px;
+      padding-left: 16px;
+      border-left: 2px solid rgba(31, 30, 38, 0.16);
+    }
+    @media (min-width: 640px) {
+      .comment-children {
+        margin-left: 20px;
+        padding-left: 20px;
+      }
+    }
+    .comment-branch-node {
+      position: relative;
+    }
+    .comment-branch-node::before {
+      content: "";
+      position: absolute;
+      left: -16px;
+      top: 20px;
+      width: 14px;
+      height: 2px;
+      background-color: rgba(31, 30, 38, 0.16);
+    }
+    @media (min-width: 640px) {
+      .comment-branch-node::before {
+        left: -20px;
+        width: 18px;
+      }
+    }
+
+    /* ================================================================
+       PARTY POPPER CONFETTI CANVAS & CELEBRATION BANNER
+       ================================================================ */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 120;
+    }
+
+    #celebration-banner {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translate3d(-50%, -24px, 0) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 115;
+    }
+
+    #toast {
+      position: fixed;
+      top: 66px;
+      right: 16px;
+      z-index: 110;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, -10px, 0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Party Popper Canvas (0% CPU when idle) -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- First-Comment Celebration Banner -->
+  <div id="celebration-banner" class="clay-solid px-5 py-3 flex items-center gap-3 max-w-[92vw]" style="background-color: #FFC900;">
+    <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#1F1E26" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5.8 11.3 2 22l10.7-3.79"/>
+      <path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/>
+      <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/>
+      <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.11.7-.72 1.22-1.43 1.22H17"/>
+      <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98v0C9.52 4.9 9 5.52 9 6.23V7"/>
+      <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/>
+    </svg>
+    <div class="text-xs sm:text-sm font-display font-bold text-ink">
+      Congrats on leaving the first comment! You claimed the First Comment tag.
+    </div>
+  </div>
+
+  <!-- Minimal Toast -->
+  <div id="toast" class="bg-ink text-white font-mono text-xs px-4 py-2 rounded-full shadow-lg flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Copied</span>
+  </div>
+
+  <!-- ================================================================
+       TOP STORY PROGRESS BAR (DESKTOP ONLY) + SAME-ROW SCENE & WALKER
+       ================================================================ -->
+  <header id="story-bar" aria-label="Story progress">
+    <div class="max-w-5xl mx-auto w-full relative flex flex-col justify-end">
+      <div id="walker-lane">
+        <!-- Walking Hand-Drawn Character on the Same Row -->
+        <div id="walker-wrap" aria-hidden="true">
+          <div id="walker-flip">
+            <svg id="walker-svg" width="28" height="32" viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Front-Facing Standing Pose (when still on any tab) -->
+              <g id="walker-pose-stand">
+                <path d="M18 4.5C21.8 4.3 24.4 7.1 24.2 10.6C24 14 21.1 16.3 17.6 16.1C14.1 15.9 11.7 13.1 12 9.8C12.3 6.5 14.8 4.7 18 4.5Z" stroke="#1F1E26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#FFFDF9"/>
+                <circle cx="15.7" cy="9.6" r="1.2" fill="#1F1E26"/>
+                <circle cx="20.3" cy="9.6" r="1.2" fill="#1F1E26"/>
+                <path d="M16.2 12.6C17.2 13.5 18.8 13.5 19.8 12.6" stroke="#1F1E26" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M18 16.2V28.2" stroke="#1F1E26" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M18 18.5L12.5 25.5" stroke="#1F1E26" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M18 18.5L23.5 25.5" stroke="#1F1E26" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M18 28.2L15 38.5" stroke="#1F1E26" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M18 28.2L21 38.5" stroke="#1F1E26" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+
+              <!-- Side-Profile Walking Pose (while moving between tabs) -->
+              <g id="walker-pose-walk">
+                <path d="M18 4.5C21.8 4.3 24.4 7.1 24.2 10.6C24 14 21.1 16.3 17.6 16.1C14.1 15.9 11.7 13.1 12 9.8C12.3 6.5 14.8 4.7 18 4.5Z" stroke="#1F1E26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#FFFDF9"/>
+                <circle cx="20.6" cy="9.6" r="1.2" fill="#1F1E26"/>
+                <path d="M18 16.2C17.8 20.5 18.2 24.5 17.8 28.2" stroke="#1F1E26" stroke-width="2.5" stroke-linecap="round"/>
+                <path id="w-arm-r" class="walker-limb" d="M18 18.5L13.2 24.5" stroke="#1F1E26" stroke-width="2.2" stroke-linecap="round"/>
+                <path id="w-arm-l" class="walker-limb" d="M18 18.5L23.2 23.8" stroke="#1F1E26" stroke-width="2.3" stroke-linecap="round"/>
+                <path id="w-leg-r" class="walker-limb" d="M17.8 28.2L13.5 38.5" stroke="#1F1E26" stroke-width="2.4" stroke-linecap="round"/>
+                <path id="w-leg-l" class="walker-limb" d="M17.8 28.2L22.5 38.5" stroke="#1F1E26" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Same Row: Scene Icon at Start (Left) of Each Segment + Progress Track -->
+        <div id="story-track" class="w-full grid grid-cols-5 gap-2 items-end">
+          <!-- 1. Home -->
+          <button type="button" data-story-idx="0" class="story-seg is-current flex flex-col items-stretch gap-1 cursor-pointer border-0 bg-transparent p-0" aria-label="Go to Intro">
+            <div class="story-scene pl-1" title="Home / Intro">
+              <svg class="w-10 h-6" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 25h36" opacity="0.35"/>
+                <path d="M10 25v-5a2.5 2.5 0 0 1 5 0v5" fill="currentColor" fill-opacity="0.1"/>
+                <path d="M18 14l8-6 8 6"/>
+                <path d="M20 13v12h12V13"/>
+                <rect x="24" y="18" width="4" height="7" rx="0.5"/>
+              </svg>
+            </div>
+            <span class="story-track-btn block w-full h-1.5 rounded-full bg-ink/15 overflow-hidden"><span class="story-fill block h-full bg-ink rounded-full transition-all duration-300" style="width: 100%;"></span></span>
+          </button>
+
+          <!-- 2. Graveyard (No Plus/Cross) -->
+          <button type="button" data-story-idx="1" class="story-seg flex flex-col items-stretch gap-1 cursor-pointer border-0 bg-transparent p-0" aria-label="Go to Graveyard">
+            <div class="story-scene pl-1" title="Graveyard of Ideas">
+              <svg class="w-10 h-6" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 25h36" opacity="0.35"/>
+                <path d="M10 25v-5a3.5 3.5 0 0 1 7 0v5" fill="currentColor" fill-opacity="0.08"/>
+                <path d="M20 25V13a4.5 4.5 0 0 1 9 0v12" fill="currentColor" fill-opacity="0.14"/>
+                <line x1="22.5" y1="15.5" x2="26.5" y2="15.5"/>
+                <line x1="22" y1="19" x2="27" y2="19"/>
+                <path d="M36 6a3.5 3.5 0 0 0 3.5 4 3.5 3.5 0 1 1-3.5-4z" opacity="0.7"/>
+              </svg>
+            </div>
+            <span class="story-track-btn block w-full h-1.5 rounded-full bg-ink/15 overflow-hidden"><span class="story-fill block h-full bg-ink rounded-full transition-all duration-300" style="width: 0%;"></span></span>
+          </button>
+
+          <!-- 3. Win / Launch -->
+          <button type="button" data-story-idx="2" class="story-seg flex flex-col items-stretch gap-1 cursor-pointer border-0 bg-transparent p-0" aria-label="Go to Indiemonial">
+            <div class="story-scene pl-1" title="Win / Indiemonial">
+              <svg class="w-10 h-6" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 25h36" opacity="0.35"/>
+                <rect x="17" y="20" width="14" height="5" rx="1.5" fill="currentColor" fill-opacity="0.12"/>
+                <path d="M20 6h8v5a4 4 0 0 1-8 0V6Z" fill="currentColor" fill-opacity="0.15"/>
+                <path d="M20 8h-2.5a1.5 1.5 0 0 0 0 3H20"/>
+                <path d="M28 8h2.5a1.5 1.5 0 0 1 0 3H28"/>
+                <line x1="24" y1="15" x2="24" y2="20"/>
+              </svg>
+            </div>
+            <span class="story-track-btn block w-full h-1.5 rounded-full bg-ink/15 overflow-hidden"><span class="story-fill block h-full bg-ink rounded-full transition-all duration-300" style="width: 0%;"></span></span>
+          </button>
+
+          <!-- 4. Skills / Workshop -->
+          <button type="button" data-story-idx="3" class="story-seg flex flex-col items-stretch gap-1 cursor-pointer border-0 bg-transparent p-0" aria-label="Go to Skills">
+            <div class="story-scene pl-1" title="Tools & Skills">
+              <svg class="w-10 h-6" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 25h36" opacity="0.35"/>
+                <rect x="14" y="7" width="18" height="12" rx="2" fill="currentColor" fill-opacity="0.1"/>
+                <path d="M20 15l-2-2 2-2"/>
+                <path d="M26 11l2 2-2 2"/>
+                <line x1="23" y1="19" x2="23" y2="25"/>
+                <circle cx="37" cy="12" r="3" opacity="0.7"/>
+              </svg>
+            </div>
+            <span class="story-track-btn block w-full h-1.5 rounded-full bg-ink/15 overflow-hidden"><span class="story-fill block h-full bg-ink rounded-full transition-all duration-300" style="width: 0%;"></span></span>
+          </button>
+
+          <!-- 5. Contact / Handshake -->
+          <button type="button" data-story-idx="4" class="story-seg flex flex-col items-stretch gap-1 cursor-pointer border-0 bg-transparent p-0" aria-label="Go to Contact">
+            <div class="story-scene pl-1" title="Contact / Handshake">
+              <svg class="w-10 h-6" viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 25h36" opacity="0.35"/>
+                <circle cx="16" cy="10" r="2.5" fill="currentColor" fill-opacity="0.12"/>
+                <circle cx="32" cy="10" r="2.5" fill="currentColor" fill-opacity="0.12"/>
+                <path d="M13 25v-6a2.5 2.5 0 0 1 5 0l4 2.5"/>
+                <path d="M35 25v-6a2.5 2.5 0 0 0-5 0l-4 2.5"/>
+                <path d="M22 21l2 1.5 2-1.5"/>
+              </svg>
+            </div>
+            <span class="story-track-btn block w-full h-1.5 rounded-full bg-ink/15 overflow-hidden"><span class="story-fill block h-full bg-ink rounded-full transition-all duration-300" style="width: 0%;"></span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================================================================
+       TOP-LEFT "PREV" & TOP-RIGHT "NEXT" FLOATING BUTTONS
+       ================================================================ -->
+  <button type="button" id="prev-tab-btn" class="page-nav-btn" aria-label="Go to previous tab">
+    <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-ink/10 flex items-center justify-center shrink-0">
+      <svg class="icon-reply w-3 h-3 sm:w-3.5 sm:h-3.5" viewBox="0 0 24 24" fill="none" stroke="#1F1E26" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+    </span>
+    <div class="flex items-center gap-1 leading-tight min-w-0">
+      <span class="hidden sm:inline font-mono text-[10px] uppercase tracking-wider text-muted">Prev:</span>
+      <span id="prev-tab-label" class="font-display font-bold text-[11px] sm:text-xs text-ink truncate">Contact</span>
+    </div>
+  </button>
+
+  <button type="button" id="next-tab-btn" class="page-nav-btn" aria-label="Go to next tab">
+    <div class="flex items-center gap-1 leading-tight min-w-0">
+      <span class="hidden sm:inline font-mono text-[10px] uppercase tracking-wider text-muted">Next:</span>
+      <span id="next-tab-label" class="font-display font-bold text-[11px] sm:text-xs text-ink truncate">Graveyard</span>
+    </div>
+    <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-ink/10 flex items-center justify-center shrink-0">
+      <svg class="icon-arrow-r w-3 h-3 sm:w-3.5 sm:h-3.5" viewBox="0 0 24 24" fill="none" stroke="#1F1E26" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </span>
+  </button>
+
+  <!-- ================================================================
+       FULL-SCREEN 100DVH STAGE
+       ================================================================ -->
+  <main id="stage">
+
+    <!-- PAGE 0: CREATIVE HOME / INTRO -->
+    <section id="page-intro" class="page-panel bg-intro is-active" data-page="intro">
+      <div class="panel-scroll">
+        <div id="intro-content" class="max-w-6xl mx-auto w-full"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 1: GRAVEYARD OF IDEAS -->
+    <section id="page-graveyard" class="page-panel bg-graveyard" data-page="graveyard">
+      <div class="panel-scroll">
+        <div class="max-w-6xl mx-auto w-full">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+            <div>
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-muted">02 / Idea Archive</span>
+              <h1 class="font-display font-bold text-2xl sm:text-4xl text-ink mt-0.5">Graveyard of Ideas</h1>
+              <p class="text-xs sm:text-sm text-muted mt-1">Click any profile card to read what happened, browse built resources, or drop a comment.</p>
+            </div>
+            <button id="graveyard-reset-btn" type="button" class="hidden clay-btn bg-white px-4 py-2 font-mono text-xs font-semibold text-ink self-start sm:self-auto flex items-center gap-2">
+              <svg class="icon-min w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              <span>Show all 4 ideas</span>
+            </button>
+          </div>
+          <div id="graveyard-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: INDIEMONIAL -->
+    <section id="page-product" class="page-panel bg-product" data-page="product">
+      <div class="panel-scroll">
+        <div id="product-content" class="max-w-5xl mx-auto w-full"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SKILLS -->
+    <section id="page-skills" class="page-panel bg-skills" data-page="skills">
+      <div class="panel-scroll">
+        <div class="max-w-5xl mx-auto w-full">
+          <div class="mb-5">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-muted">04 / Stack</span>
+            <h1 class="font-display font-bold text-2xl sm:text-4xl text-ink mt-0.5">Tools &amp; Skills</h1>
+            <p class="text-xs sm:text-sm text-muted mt-1">The technologies I use day-to-day when building and shipping web apps.</p>
+          </div>
+          <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: CONTACT (EMAIL, DM ON X, GITHUB) -->
+    <section id="page-contact" class="page-panel bg-contact" data-page="contact">
+      <div class="panel-scroll">
+        <div class="max-w-4xl mx-auto w-full space-y-6">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-muted">05 / Reach Out</span>
+            <h1 class="font-display font-bold text-2xl sm:text-4xl text-ink mt-0.5">Contact Me</h1>
+            <p class="text-xs sm:text-sm text-muted mt-1">Have an idea, feedback, or want to collaborate? Reach out directly via Email or DM on X.</p>
+          </div>
+          <div id="contact-links" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+          <div id="contact-cta"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================================
+       BIGGER BOTTOM STICKY HALF-CUT TAB BUTTONS (5 CLEAR TABS)
+       ================================================================ -->
+  <nav id="bottom-dock" aria-label="Portfolio sections">
+    <button type="button" class="dock-tab is-active" data-target="intro" style="background-color: #EFE7D3;">
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+      <span class="font-display font-bold text-[11px] sm:text-sm md:text-base truncate">Intro</span>
+    </button>
+
+    <button type="button" class="dock-tab" data-target="graveyard" style="background-color: #D8E3FA;">
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V10a6 6 0 0 1 12 0v10"/><path d="M4 20h16"/><line x1="9.5" y1="10.5" x2="14.5" y2="10.5"/><line x1="9.5" y1="14.5" x2="14.5" y2="14.5"/></svg>
+      <span class="font-display font-bold text-[11px] sm:text-sm md:text-base truncate">Graveyard</span>
+    </button>
+
+    <button type="button" class="dock-tab" data-target="product" style="background-color: #FF90E8;">
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      <span class="font-display font-bold text-[11px] sm:text-sm md:text-base truncate">Indiemonial</span>
+    </button>
+
+    <button type="button" class="dock-tab" data-target="skills" style="background-color: #F7DFC4;">
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      <span class="font-display font-bold text-[11px] sm:text-sm md:text-base truncate">Skills</span>
+    </button>
+
+    <button type="button" class="dock-tab" data-target="contact" style="background-color: #CFECE0;">
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="font-display font-bold text-[11px] sm:text-sm md:text-base truncate">Contact</span>
+    </button>
+  </nav>
+
+  <!-- ================================================================
+       IMAGE CAROUSEL LIGHTBOX MODAL (FOR MULTI-IMAGE FOLDERS)
+       ================================================================ -->
+  <div id="image-carousel-modal" class="hidden fixed inset-0 z-[130] bg-ink/80 flex items-center justify-center p-3 sm:p-6">
+    <div class="clay-card w-full max-w-3xl p-4 sm:p-6 space-y-4 relative border border-ink/15">
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div id="carousel-counter" class="font-mono text-[11px] font-bold text-muted uppercase tracking-wider">1 / 1</div>
+          <h3 id="carousel-title" class="font-display font-bold text-base sm:text-lg text-ink truncate">Snapshot</h3>
+        </div>
+        <button type="button" id="carousel-close-btn" class="clay-btn bg-[#F4F1EA] w-9 h-9 flex items-center justify-center text-ink shrink-0" aria-label="Close carousel">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="relative bg-[#F4F1EA] rounded-2xl overflow-hidden flex items-center justify-center min-h-[220px] sm:min-h-[340px] max-h-[60vh]">
+        <img id="carousel-img" src="" alt="" class="max-w-full max-h-[60vh] object-contain" />
+        <button type="button" id="carousel-prev-btn" class="clay-btn bg-white/95 w-10 h-10 flex items-center justify-center absolute left-2.5 top-1/2 -translate-y-1/2 text-ink" aria-label="Previous image">
+          <svg class="icon-reply w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" id="carousel-next-btn" class="clay-btn bg-white/95 w-10 h-10 flex items-center justify-center absolute right-2.5 top-1/2 -translate-y-1/2 text-ink" aria-label="Next image">
+          <svg class="icon-arrow-r w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <div id="carousel-thumbs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = window.PORTFOLIO_DATA;
+    const TABS = [
+      { id: "intro", label: "Intro" },
+      { id: "graveyard", label: "Graveyard" },
+      { id: "product", label: "Indiemonial" },
+      { id: "skills", label: "Skills" },
+      { id: "contact", label: "Contact" }
+    ];
+
+    let currentTabIndex = 0;
+    let isTransitioning = false;
+    let activeGraveyardId = null;
+    let activeGraveyardSubTab = "comments"; // "comments" | "resources"
+    let activeCommentEngine = "tree";       // "tree" | "giscus"
+    let contactGiscusLoaded = false;
+
+    const COMMENTS_STORAGE_KEY = "mateen_graveyard_tree_comments_v1";
+
+    // =========================================================================
+    // 1. HELPERS: ESCAPE HTML, TOAST, SMOOTH NEW-TAB LAUNCHER
+    // =========================================================================
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      clearTimeout(toastTimer);
+      gsap.killTweensOf(el);
+      gsap.to(el, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" });
+      toastTimer = setTimeout(() => {
+        gsap.to(el, { opacity: 0, y: -10, duration: 0.2, ease: "power2.in" });
+      }, 2000);
+    }
+
+    // Smooth press feedback before opening external links in a new tab
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("a[data-smooth-ext]");
+      if (!link) return;
+      e.preventDefault();
+      const href = link.getAttribute("href");
+      gsap.fromTo(
+        link,
+        { scale: 0.96 },
+        {
+          scale: 1,
+          duration: 0.22,
+          ease: "power2.out",
+          onComplete: () => {
+            window.open(href, "_blank", "noopener,noreferrer");
+          }
+        }
+      );
+    });
+
+    // =========================================================================
+    // 2. PARTY POPPER CONFETTI ENGINE (FOR 1ST COMMENT CELEBRATION)
+    // =========================================================================
+    function launchPartyPop() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.scale(dpr, dpr);
+
+      const colors = ["#FFC900", "#FF90E8", "#6EE7B7", "#93C5FD", "#FCA5A5", "#1F1E26"];
+      const particles = [];
+
+      // Dual side party popper burst
+      for (let i = 0; i < 95; i++) {
+        const fromLeft = i % 2 === 0;
+        const angle = fromLeft
+          ? (-Math.PI / 3) + (Math.random() - 0.5) * 0.7
+          : (-2 * Math.PI / 3) + (Math.random() - 0.5) * 0.7;
+        const speed = 7 + Math.random() * 9;
+        particles.push({
+          x: fromLeft ? window.innerWidth * 0.14 : window.innerWidth * 0.86,
+          y: window.innerHeight * 0.72,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          size: 5 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.24,
+          color: colors[i % colors.length],
+          life: 1
+        });
+      }
+
+      // Show Congrats Banner
+      const banner = document.getElementById("celebration-banner");
+      gsap.killTweensOf(banner);
+      gsap.fromTo(
+        banner,
+        { opacity: 0, y: -24, scale: 0.9 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }
+      );
+      setTimeout(() => {
+        gsap.to(banner, { opacity: 0, y: -18, scale: 0.94, duration: 0.28, ease: "power2.in" });
+      }, 3600);
+
+      function tick() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        let alive = false;
+        for (const p of particles) {
+          p.vy += 0.24;
+          p.vx *= 0.985;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          p.life -= 0.011;
+          if (p.life > 0 && p.y < window.innerHeight + 30) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+            ctx.restore();
+          }
+        }
+        if (alive) {
+          requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // 3. TOP STORY BAR & WALKING HAND-DRAWN CHARACTER CONTROLLER
+    // =========================================================================
+    const walkerWrap = document.getElementById("walker-wrap");
+    const walkerFlip = document.getElementById("walker-flip");
+    const storySegs = Array.from(document.querySelectorAll(".story-seg"));
+    const storyTrackBtns = Array.from(document.querySelectorAll(".story-track-btn"));
+    let walkerTween = null;
+
+    function getWalkerTargetX(tabIdx) {
+      const seg = storySegs[tabIdx];
+      const track = document.getElementById("story-track");
+      if (!seg || !track) return 0;
+      const trackRect = track.getBoundingClientRect();
+      const segRect = seg.getBoundingClientRect();
+      const offsetAfterIcon = (segRect.left - trackRect.left) + Math.max(48, segRect.width * 0.52) - 14;
+      return Math.max(0, Math.min(trackRect.width - 28, offsetAfterIcon));
+    }
+
+    function updateStoryBar(newIdx, prevIdx, immediate = false) {
+      // Fill segments up to current tab & mark scene states
+      storyTrackBtns.forEach((btn, idx) => {
+        const fill = btn.querySelector(".story-fill");
+        if (fill) fill.style.width = idx <= newIdx ? "100%" : "0%";
+      });
+      storySegs.forEach((seg, idx) => {
+        seg.classList.toggle("is-current", idx === newIdx);
+        seg.classList.toggle("is-visited", idx < newIdx);
+      });
+
+      const targetX = getWalkerTargetX(newIdx);
+      if (immediate) {
+        gsap.set(walkerWrap, { x: targetX });
+        walkerWrap.classList.remove("is-walking");
+        return;
+      }
+
+      const distanceTabs = Math.abs(newIdx - prevIdx);
+      if (distanceTabs === 0) return;
+
+      // Turn character left or right depending on travel direction
+      walkerFlip.style.transform = newIdx < prevIdx ? "scaleX(-1)" : "scaleX(1)";
+      walkerWrap.classList.add("is-walking");
+
+      // Creative natural walking speed: not too fast, not too slow
+      const walkDuration = 0.72 + distanceTabs * 0.18;
+
+      if (walkerTween) walkerTween.kill();
+      walkerTween = gsap.to(walkerWrap, {
+        x: targetX,
+        duration: walkDuration,
+        ease: "power1.inOut",
+        force3D: true,
+        onComplete: () => {
+          walkerWrap.classList.remove("is-walking");
+          // Gently turn back facing forward after arriving
+          walkerFlip.style.transform = "scaleX(1)";
+        }
+      });
+    }
+
+    [...storySegs, ...storyTrackBtns].forEach((el) => {
+      el.addEventListener("click", () => {
+        navigateToIndex(parseInt(el.dataset.storyIdx, 10));
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      updateStoryBar(currentTabIndex, currentTabIndex, true);
+    });
+
+    // =========================================================================
+    // 4. TOP-RIGHT "PREV / NEXT TAB" BUTTONS & BUTTERY 60FPS TAB MORPH
+    // =========================================================================
+    const dockButtons = Array.from(document.querySelectorAll(".dock-tab"));
+    const prevTabBtn = document.getElementById("prev-tab-btn");
+    const nextTabBtn = document.getElementById("next-tab-btn");
+    const prevTabLabel = document.getElementById("prev-tab-label");
+    const nextTabLabel = document.getElementById("next-tab-label");
+
+    function updateNextTabButton() {
+      const prevIdx = (currentTabIndex - 1 + TABS.length) % TABS.length;
+      const nextIdx = (currentTabIndex + 1) % TABS.length;
+      prevTabLabel.textContent = TABS[prevIdx].label;
+      nextTabLabel.textContent = TABS[nextIdx].label;
+    }
+
+    prevTabBtn.addEventListener("click", () => {
+      navigateToIndex((currentTabIndex - 1 + TABS.length) % TABS.length);
+    });
+
+    nextTabBtn.addEventListener("click", () => {
+      navigateToIndex((currentTabIndex + 1) % TABS.length);
+    });
+
+    function getDockOriginX(tabId) {
+      const btn = document.querySelector(`.dock-tab[data-target="${tabId}"]`);
+      if (!btn) return window.innerWidth / 2;
+      const rect = btn.getBoundingClientRect();
+      return rect.left + rect.width / 2;
+    }
+
+    function navigateToIndex(targetIdx) {
+      if (targetIdx === currentTabIndex || isTransitioning) return;
+      isTransitioning = true;
+
+      const prevIdx = currentTabIndex;
+      const prevTab = TABS[prevIdx];
+      const nextTab = TABS[targetIdx];
+
+      const outPanel = document.getElementById(`page-${prevTab.id}`);
+      const inPanel = document.getElementById(`page-${nextTab.id}`);
+
+      const outOriginX = getDockOriginX(prevTab.id);
+      const inOriginX = getDockOriginX(nextTab.id);
+
+      // Update dock state & walking character right away
+      dockButtons.forEach((btn, i) => btn.classList.toggle("is-active", i === targetIdx));
+      currentTabIndex = targetIdx;
+      updateNextTabButton();
+      updateStoryBar(targetIdx, prevIdx, false);
+
+      // Reset scroll of incoming page
+      const scroller = inPanel.querySelector(".panel-scroll");
+      if (scroller) scroller.scrollTop = 0;
+
+      // Pure GPU transform + opacity (NO borderRadius animation = 60fps on mobile)
+      gsap.set(inPanel, {
+        display: "flex",
+        zIndex: 20,
+        transformOrigin: `${inOriginX}px 100%`,
+        scale: 0.22,
+        y: 34,
+        opacity: 0,
+        force3D: true
+      });
+
+      gsap.set(outPanel, {
+        zIndex: 10,
+        transformOrigin: `${outOriginX}px 100%`,
+        force3D: true
+      });
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          gsap.set(outPanel, {
+            display: "none",
+            clearProps: "transform,opacity,zIndex,transformOrigin"
+          });
+          outPanel.classList.remove("is-active");
+          inPanel.classList.add("is-active");
+          gsap.set(inPanel, {
+            zIndex: 10,
+            clearProps: "transform,transformOrigin"
+          });
+          isTransitioning = false;
+        }
+      });
+
+      // Merge previous page into its bottom button
+      tl.to(
+        outPanel,
+        {
+          scale: 0.22,
+          y: 38,
+          opacity: 0,
+          duration: 0.28,
+          ease: "power2.inOut",
+          force3D: true
+        },
+        0
+      );
+
+      // Expand new page smoothly out of its clicked bottom button
+      tl.to(
+        inPanel,
+        {
+          scale: 1,
+          y: 0,
+          opacity: 1,
+          duration: 0.34,
+          ease: "power3.out",
+          force3D: true
+        },
+        0.04
+      );
+    }
+
+    function navigateToId(tabId) {
+      const idx = TABS.findIndex((t) => t.id === tabId);
+      if (idx !== -1) navigateToIndex(idx);
+    }
+
+    dockButtons.forEach((btn, idx) => {
+      btn.addEventListener("click", () => navigateToIndex(idx));
+    });
+
+    // Keyboard shortcuts 1–5
+    window.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      const num = parseInt(e.key, 10);
+      if (num >= 1 && num <= TABS.length) navigateToIndex(num - 1);
+    });
+
+    // =========================================================================
+    // 5. GISCUS LOADER (FOR CONTACT & OPTIONAL GRAVEYARD GITHUB SYNC)
+    // =========================================================================
+    function isGiscusConfigured() {
+      const g = DATA.giscus;
+      return (
+        g.repoId &&
+        g.categoryId &&
+        !g.repoId.includes("PASTE_") &&
+        !g.categoryId.includes("PASTE_")
+      );
+    }
+
+    function mountGiscus(containerEl, term) {
+      if (!containerEl) return;
+      containerEl.innerHTML = "";
+
+      if (!isGiscusConfigured()) {
+        containerEl.innerHTML = `
+          <div class="clay-well p-4 text-xs sm:text-sm space-y-2">
+            <div class="font-display font-bold text-ink">Giscus ready — add your Repo ID &amp; Category ID in <code class="font-mono bg-white px-1.5 py-0.5 rounded">data.js</code></div>
+            <p class="text-muted leading-relaxed">
+              Thread term: <code class="font-mono bg-white px-1.5 py-0.5 rounded text-ink">${esc(term)}</code>. Get your IDs at
+              <a data-smooth-ext href="https://giscus.app" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-ink">giscus.app</a>
+              and paste them into <code class="font-mono">data.js</code> to load live GitHub Discussions here.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.src = "https://giscus.app/client.js";
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      script.setAttribute("data-repo", DATA.giscus.repo);
+      script.setAttribute("data-repo-id", DATA.giscus.repoId);
+      script.setAttribute("data-category", DATA.giscus.category);
+      script.setAttribute("data-category-id", DATA.giscus.categoryId);
+
+      // Match each graveyard product separately by its unique term
+      script.setAttribute("data-mapping", "specific");
+      script.setAttribute("data-term", term);
+      script.setAttribute("data-strict", "1");
+
+      script.setAttribute("data-reactions-enabled", DATA.giscus.reactionsEnabled ?? "1");
+      script.setAttribute("data-emit-metadata", DATA.giscus.emitMetadata ?? "0");
+      script.setAttribute("data-input-position", DATA.giscus.inputPosition || "top");
+      script.setAttribute("data-theme", DATA.giscus.theme || "preferred_color_scheme");
+      script.setAttribute("data-lang", DATA.giscus.lang || "en");
+      script.setAttribute("data-loading", DATA.giscus.loading || "lazy");
+      containerEl.appendChild(script);
+    }
+
+    // =========================================================================
+    // 6. TREE-LIKE COMMENT ENGINE (FIRST-COMMENT TAG + PARTY POP + NESTED REPLIES)
+    // =========================================================================
+    function loadAllComments() {
+      try {
+        return JSON.parse(localStorage.getItem(COMMENTS_STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveAllComments(map) {
+      try {
+        localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(map));
+      } catch {}
+    }
+
+    function getProjectComments(projectId) {
+      const all = loadAllComments();
+      return Array.isArray(all[projectId]) ? all[projectId] : [];
+    }
+
+    function countCommentsRecursive(list) {
+      let total = 0;
+      for (const c of list) {
+        total += 1 + countCommentsRecursive(c.replies || []);
+      }
+      return total;
+    }
+
+    function addReplyRecursive(list, parentId, newReply) {
+      for (const c of list) {
+        if (c.id === parentId) {
+          c.replies = c.replies || [];
+          c.replies.push(newReply);
+          return true;
+        }
+        if (c.replies && addReplyRecursive(c.replies, parentId, newReply)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function postTreeComment(projectId, author, text, parentId = null) {
+      const cleanText = text.trim();
+      if (!cleanText) return;
+      const cleanAuthor = author.trim() || "Anonymous Visitor";
+
+      const all = loadAllComments();
+      const list = Array.isArray(all[projectId]) ? all[projectId] : [];
+      const isVeryFirst = list.length === 0 && !parentId;
+
+      const node = {
+        id: "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        author: cleanAuthor,
+        text: cleanText,
+        time: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" }),
+        isFirst: isVeryFirst,
+        replies: []
+      };
+
+      if (parentId) {
+        addReplyRecursive(list, parentId, node);
+      } else {
+        list.push(node);
+      }
+
+      all[projectId] = list;
+      saveAllComments(all);
+
+      renderGraveyardTreeComments(projectId);
+
+      if (isVeryFirst) {
+        launchPartyPop();
+      } else {
+        showToast(parentId ? "Reply added to thread" : "Comment posted");
+      }
+    }
+
+    function renderCommentNodeHTML(node, projectId, depth = 0) {
+      const initials = esc(node.author).slice(0, 2).toUpperCase();
+      const firstTag = node.isFirst
+        ? `<span class="inline-flex items-center gap-1 font-mono text-[10px] font-bold px-2 py-0.5 rounded-full text-ink" style="background-color: #FFC900;">
+             ★ First Comment
+           </span>`
+        : "";
+
+      const childrenHtml =
+        node.replies && node.replies.length > 0
+          ? `<div class="comment-children mt-2.5 space-y-2.5">
+               ${node.replies.map((child) => renderCommentNodeHTML(child, projectId, depth + 1)).join("")}
+             </div>`
+          : "";
+
+      return `
+        <div class="${depth > 0 ? "comment-branch-node" : ""}">
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-ink/5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[#ECEFF7] font-display font-bold text-[10px] text-ink flex items-center justify-center shrink-0">${initials}</span>
+                <span class="font-display font-bold text-xs sm:text-sm text-ink">${esc(node.author)}</span>
+                ${firstTag}
+              </div>
+              <span class="font-mono text-[10px] text-muted">${esc(node.time)}</span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-ink/85 leading-relaxed">${esc(node.text)}</p>
+
+            <div class="mt-2 flex items-center gap-3">
+              <button type="button" data-reply-toggle="${node.id}" class="reply-toggle-btn inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-muted hover:text-ink cursor-pointer bg-transparent border-0 p-0">
+                <svg class="icon-reply w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>
+                <span>Reply</span>
+              </button>
+            </div>
+
+            <!-- Inline Nested Reply Form (Hidden until Reply clicked) — 2 Rows, High Contrast -->
+            <form data-reply-form="${node.id}" class="hidden mt-3 pt-3 border-t border-ink/10 space-y-2.5">
+              <div class="space-y-2">
+                <input type="text" name="author" placeholder="Your name (optional)" class="bg-white border-2 border-ink/15 focus:border-ink/50 rounded-xl px-3 py-2 text-xs text-ink placeholder:text-ink/45 outline-none w-full transition-colors" />
+                <textarea name="text" rows="2" required placeholder="Write a reply to ${esc(node.author)}..." class="bg-white border-2 border-ink/15 focus:border-ink/50 rounded-xl px-3 py-2 text-xs text-ink placeholder:text-ink/45 outline-none w-full resize-y transition-colors"></textarea>
+              </div>
+              <div class="flex justify-end gap-2">
+                <button type="button" data-reply-cancel="${node.id}" class="font-mono text-[11px] text-muted hover:text-ink px-2.5 py-1 cursor-pointer bg-transparent border-0">Cancel</button>
+                <button type="submit" class="clay-btn bg-ink text-white font-mono text-[11px] font-semibold px-3.5 py-1.5 inline-flex items-center gap-1.5">
+                  <span>Post Reply</span>
+                  <svg class="icon-arrow-r w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
+            </form>
+          </div>
+          ${childrenHtml}
+        </div>
+      `;
+    }
+
+    function renderGraveyardTreeComments(projectId) {
+      const mount = document.getElementById("graveyard-comments-area");
+      if (!mount) return;
+      const list = getProjectComments(projectId);
+      const totalCount = countCommentsRecursive(list);
+
+      mount.innerHTML = `
+        <!-- Root Comment Composer (2 Rows: Row 1 = Name, Row 2 = Description Box) -->
+        <form id="root-comment-form" class="bg-[#F4F1EA]/70 border border-ink/10 rounded-2xl p-3.5 sm:p-4 space-y-2.5 mb-4">
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase tracking-wider text-muted mb-1">Name</label>
+            <input type="text" name="author" placeholder="Your name (optional)" class="bg-white border-2 border-ink/15 focus:border-ink/50 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-ink placeholder:text-ink/45 outline-none w-full transition-colors" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase tracking-wider text-muted mb-1">Comment</label>
+            <textarea name="text" rows="3" required placeholder="${totalCount === 0 ? "Be the first to share your take on this idea..." : "Add your thoughts to the tree..."}" class="bg-white border-2 border-ink/15 focus:border-ink/50 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-ink placeholder:text-ink/45 outline-none w-full resize-y transition-colors"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="font-mono text-[11px] text-muted">
+              ${totalCount === 0 ? "0 comments — claim the First Comment badge!" : `${totalCount} ${totalCount === 1 ? "comment" : "comments"} in thread`}
+            </span>
+            <button type="submit" class="clay-btn bg-ink text-white font-display font-bold text-xs px-4 py-2 inline-flex items-center gap-1.5">
+              <span>Post Comment</span>
+              <svg class="icon-arrow-r w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Tree Comments List -->
+        <div class="space-y-3">
+          ${
+            list.length === 0
+              ? `<div class="bg-[#F4F1EA]/60 border border-ink/10 rounded-xl p-4 text-center text-xs text-muted">No comments yet. Leave the first comment to trigger a surprise!</div>`
+              : list.map((node) => renderCommentNodeHTML(node, projectId, 0)).join("")
+          }
+        </div>
+      `;
+
+      // Bind root submit
+      document.getElementById("root-comment-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        postTreeComment(projectId, fd.get("author"), fd.get("text"), null);
+      });
+
+      // Bind individual reply toggles & forms
+      mount.querySelectorAll(".reply-toggle-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const form = mount.querySelector(`form[data-reply-form="${btn.dataset.replyToggle}"]`);
+          if (form) {
+            form.classList.toggle("hidden");
+            if (!form.classList.contains("hidden")) {
+              const box = form.querySelector('textarea[name="text"]');
+              if (box) box.focus();
+            }
+          }
+        });
+      });
+
+      mount.querySelectorAll("[data-reply-cancel]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const form = mount.querySelector(`form[data-reply-form="${btn.dataset.replyCancel}"]`);
+          if (form) form.classList.add("hidden");
+        });
+      });
+
+      mount.querySelectorAll("form[data-reply-form]").forEach((form) => {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const fd = new FormData(form);
+          postTreeComment(projectId, fd.get("author"), fd.get("text"), form.dataset.replyForm);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. RENDER CREATIVE INTRO TAB WITH 3D CLAYMORPHIC PROFILE PICTURE
+    // =========================================================================
+    function renderIntro() {
+      const p = DATA.profile;
+      const el = document.getElementById("intro-content");
+
+      const avatarMarkup = p.avatarUrl
+        ? `<img src="${esc(p.avatarUrl)}" alt="${esc(p.name)}" class="w-full max-w-[540px] sm:max-w-[620px] lg:max-w-[680px] h-auto object-contain object-bottom block select-none" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+           <div class="hidden w-64 h-64 items-end justify-center">${getFallbackPortraitSVG()}</div>`
+        : `<div class="w-64 h-64 flex items-end justify-center">${getFallbackPortraitSVG()}</div>`;
+
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+          <!-- Creative Left Story Block -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="space-y-2.5">
+              <div class="inline-flex flex-wrap items-center gap-2 font-mono text-xs sm:text-sm font-semibold text-ink bg-white/85 px-3.5 py-1.5 rounded-xl border border-ink/10">
+                <span>Hi, I’m ${esc(p.name)}</span>
+                <span class="text-muted">•</span>
+                <span class="text-muted">${esc(p.role)}</span>
+              </div>
+              <h1 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl leading-[1.1] tracking-tight text-ink">
+                ${esc(p.headline)}
+              </h1>
+            </div>
+
+            <div class="clay-card p-5 sm:p-6 space-y-3.5 border border-ink/10">
+              <p class="text-sm sm:text-base text-ink/90 leading-relaxed">${esc(p.bio)}</p>
+              <div class="rounded-2xl p-3.5 border border-ink/10" style="background-color: #FFE4A0;">
+                <p class="text-xs sm:text-sm font-medium text-ink leading-relaxed">${esc(p.currently)}</p>
+              </div>
+            </div>
+
+            <!-- Action Pills -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="navigateToId('product')" class="clay-btn px-5 py-2.5 font-display font-bold text-sm text-ink inline-flex items-center gap-2" style="background-color: #FF90E8;">
+                <span>See Indiemonial</span>
+                <svg class="icon-arrow-r w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <button type="button" onclick="navigateToId('graveyard')" class="clay-btn px-5 py-2.5 font-display font-bold text-sm text-ink inline-flex items-center gap-2" style="background-color: #D8E3FA;">
+                <span>Explore Failed Ideas</span>
+                <svg class="icon-pop w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 20V10a6 6 0 0 1 12 0v10"/><path d="M4 20h16"/><line x1="9.5" y1="12" x2="14.5" y2="12"/></svg>
+              </button>
+              <button type="button" onclick="navigateToId('contact')" class="clay-btn bg-white px-5 py-2.5 font-display font-bold text-sm text-ink inline-flex items-center gap-2">
+                <span>Contact</span>
+                <svg class="icon-chat w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Full-Body Standing Avatar (1937x905 Wide Aspect, No Box/Border, Aligned to Bottom) -->
+          <div class="lg:col-span-6 flex items-end justify-center lg:justify-end self-end">
+            ${avatarMarkup}
+          </div>
+        </div>
+      `;
+    }
+
+    function getFallbackPortraitSVG() {
+      return `
+        <svg class="w-44 h-44" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 184C44 146 66 132 100 132C134 132 156 146 160 184" fill="#23222B"/>
+          <path d="M74 134L90 162L70 166L60 144Z" fill="#FFC900"/>
+          <path d="M126 134L110 162L130 166L140 144Z" fill="#FFC900"/>
+          <path d="M84 133L100 156L116 133Z" fill="#FFFDF9"/>
+          <rect x="89" y="110" width="22" height="26" rx="9" fill="#F0C29A"/>
+          <circle cx="64" cy="86" r="9" fill="#F0C29A"/>
+          <circle cx="136" cy="86" r="9" fill="#F0C29A"/>
+          <rect x="66" y="46" width="68" height="72" rx="30" fill="#F6CCA6"/>
+          <path d="M64 78C61 46 80 33 104 35C126 37 138 51 136 77C129 62 115 57 98 59C82 61 72 66 64 78Z" fill="#1F1E26"/>
+          <rect x="74" y="74" width="22" height="17" rx="6" fill="#FFFDF9" stroke="#1F1E26" stroke-width="3"/>
+          <rect x="104" y="74" width="22" height="17" rx="6" fill="#FFFDF9" stroke="#1F1E26" stroke-width="3"/>
+          <line x1="96" y1="82" x2="104" y2="82" stroke="#1F1E26" stroke-width="3"/>
+          <circle cx="85" cy="82.5" r="3" fill="#1F1E26"/>
+          <circle cx="115" cy="82.5" r="3" fill="#1F1E26"/>
+          <path d="M92 100C96 105 104 105 108 100" stroke="#7A4C3A" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 7B. IMAGE CAROUSEL MODAL CONTROLLER (FOR MULTI-IMAGE FOLDERS)
+    // =========================================================================
+    let carouselImages = [];
+    let carouselIndex = 0;
+    const carouselModal = document.getElementById("image-carousel-modal");
+    const carouselImg = document.getElementById("carousel-img");
+    const carouselTitle = document.getElementById("carousel-title");
+    const carouselCounter = document.getElementById("carousel-counter");
+    const carouselThumbs = document.getElementById("carousel-thumbs");
+
+    function renderCarouselSlide() {
+      if (!carouselImages.length) return;
+      const cur = carouselImages[carouselIndex];
+      carouselImg.src = cur.url;
+      carouselImg.alt = cur.title || "Snapshot";
+      carouselTitle.textContent = cur.title || `Picture ${carouselIndex + 1}`;
+      carouselCounter.textContent = `${carouselIndex + 1} / ${carouselImages.length}`;
+
+      const showArrows = carouselImages.length > 1;
+      document.getElementById("carousel-prev-btn").style.display = showArrows ? "flex" : "none";
+      document.getElementById("carousel-next-btn").style.display = showArrows ? "flex" : "none";
+
+      carouselThumbs.innerHTML = carouselImages.length > 1
+        ? carouselImages.map((img, idx) => `
+            <button type="button" data-c-idx="${idx}" class="carousel-thumb shrink-0 w-16 h-12 rounded-xl overflow-hidden border-2 cursor-pointer p-0 transition-transform ${idx === carouselIndex ? "border-ink scale-105" : "border-transparent opacity-65 hover:opacity-100"}">
+              <img src="${esc(img.url)}" alt="${esc(img.title || "")}" class="w-full h-full object-cover" />
+            </button>
+          `).join("")
+        : "";
+
+      carouselThumbs.querySelectorAll(".carousel-thumb").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          carouselIndex = parseInt(btn.dataset.cIdx, 10);
+          renderCarouselSlide();
+        });
+      });
+    }
+
+    function openImageCarousel(images, startIdx = 0) {
+      carouselImages = images;
+      carouselIndex = startIdx;
+      renderCarouselSlide();
+      carouselModal.classList.remove("hidden");
+    }
+
+    function closeImageCarousel() {
+      carouselModal.classList.add("hidden");
+    }
+
+    document.getElementById("carousel-close-btn").addEventListener("click", closeImageCarousel);
+    document.getElementById("carousel-prev-btn").addEventListener("click", () => {
+      carouselIndex = (carouselIndex - 1 + carouselImages.length) % carouselImages.length;
+      renderCarouselSlide();
+    });
+    document.getElementById("carousel-next-btn").addEventListener("click", () => {
+      carouselIndex = (carouselIndex + 1) % carouselImages.length;
+      renderCarouselSlide();
+    });
+    carouselModal.addEventListener("click", (e) => {
+      if (e.target === carouselModal) closeImageCarousel();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (carouselModal.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeImageCarousel();
+      if (e.key === "ArrowLeft" && carouselImages.length > 1) {
+        carouselIndex = (carouselIndex - 1 + carouselImages.length) % carouselImages.length;
+        renderCarouselSlide();
+      }
+      if (e.key === "ArrowRight" && carouselImages.length > 1) {
+        carouselIndex = (carouselIndex + 1) % carouselImages.length;
+        renderCarouselSlide();
+      }
+    });
+
+    // =========================================================================
+    // 8. RENDER GRAVEYARD OF IDEAS (PROFILE CARDS + SEPARATED PROFILE VIEW)
+    // =========================================================================
+    const graveyardStage = document.getElementById("graveyard-stage");
+    const graveyardResetBtn = document.getElementById("graveyard-reset-btn");
+
+    function getProjectResources(idea) {
+      const liveUrl = (idea.resources?.liveUrl || "").trim();
+      const links = (idea.resources?.links || []).filter((l) => l && l.url && l.url.trim());
+      const images = (idea.resources?.images || []).filter((img) => img && img.url && img.url.trim());
+      const total = (liveUrl ? 1 : 0) + links.length + images.length;
+      return { liveUrl, links, images, total };
+    }
+
+    function getGraveyardAvatarMarkup(idea, sizeClass = "w-16 h-16") {
+      const fallback = `
+        <div class="w-full h-full rounded-[14px] flex items-center justify-center text-2xl select-none" style="background-color: ${idea.bgColor};">
+          <span class="icon-pop">${esc(idea.avatarEmoji || "🪦")}</span>
+        </div>
+      `;
+      return `
+        <div class="clay-photo-frame ${sizeClass} p-1.5 shrink-0 bg-white">
+          ${
+            idea.avatarUrl
+              ? `<img src="${esc(idea.avatarUrl)}" alt="${esc(idea.title)}" class="w-full h-full object-cover rounded-[14px]" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                 <div class="hidden w-full h-full rounded-[14px] items-center justify-center text-2xl select-none" style="background-color: ${idea.bgColor};">
+                   <span class="icon-pop">${esc(idea.avatarEmoji || "🪦")}</span>
+                 </div>`
+              : fallback
+          }
+        </div>
+      `;
+    }
+
+    function openGraveyardIdea(ideaId, subTab = "comments") {
+      activeGraveyardId = ideaId;
+      activeGraveyardSubTab = subTab;
+      renderGraveyard();
+    }
+
+    function renderGraveyard() {
+      const ideas = DATA.graveyard;
+
+      // STATE A: 2x2 Profile Cards Grid
+      if (!activeGraveyardId) {
+        graveyardResetBtn.classList.add("hidden");
+        graveyardStage.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${ideas.map((idea) => {
+              const count = countCommentsRecursive(getProjectComments(idea.id));
+              const res = getProjectResources(idea);
+              return `
+                <article
+                  data-card-id="${idea.id}"
+                  class="graveyard-card-trigger clay-card clay-hover overflow-hidden flex flex-col justify-between cursor-pointer border border-ink/10"
+                >
+                  <div>
+                    <!-- Profile Card Cover Banner -->
+                    <div class="h-16 px-4 pt-3 flex items-start justify-between" style="background-color: ${idea.bgColor};">
+                      <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full text-ink" style="background-color: ${idea.badgeColor};">
+                        ${esc(idea.year)} • ${esc(idea.tag)}
+                      </span>
+                      <span class="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-ink/75 bg-white/80 px-2.5 py-0.5 rounded-full">
+                        <span>Profile</span>
+                        <svg class="icon-ext w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                      </span>
+                    </div>
+
+                    <!-- Overlapping Profile Picture + Name/Handle -->
+                    <div class="px-5 pb-4">
+                      <div class="flex items-end gap-3.5 -mt-8 mb-3">
+                        ${getGraveyardAvatarMarkup(idea, "w-16 h-16")}
+                        <div class="min-w-0 pt-7">
+                          <h2 class="font-display font-bold text-lg sm:text-xl text-ink leading-tight truncate">${esc(idea.title)}</h2>
+                          <div class="font-mono text-[11px] text-muted truncate">${esc(idea.handle || "@" + idea.id)}</div>
+                        </div>
+                      </div>
+
+                      <p class="text-xs sm:text-sm text-ink/85 leading-relaxed mb-3">${esc(idea.shortSummary)}</p>
+
+                      ${
+                        res.liveUrl
+                          ? `<div class="mb-3">
+                               <a data-smooth-ext href="${esc(res.liveUrl)}" onclick="event.stopPropagation();" target="_blank" rel="noopener noreferrer" class="clay-btn px-3.5 py-1.5 font-mono text-xs font-bold text-ink inline-flex items-center gap-2" style="background-color: #FFC900;">
+                                 <svg class="icon-pop w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                 <span>Preview</span>
+                               </a>
+                             </div>`
+                          : ""
+                      }
+
+                      <!-- Profile Bio / Failure Note -->
+                      <div class="rounded-2xl p-3 border border-ink/10 space-y-1" style="background-color: ${idea.bgColor}66;">
+                        <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-ink/70 flex items-center gap-1.5">
+                          <svg class="icon-pop w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                          <span>Why it failed</span>
+                        </div>
+                        <p class="text-xs font-medium text-ink line-clamp-2">${esc(idea.whyFailed)}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Profile Card Action Footer -->
+                  <div class="px-5 pb-4 pt-1 flex flex-wrap items-center gap-2">
+                    <button type="button" data-open-sub="comments" data-id="${idea.id}" class="open-sub-btn clay-btn px-3.5 py-2 font-mono text-xs font-semibold text-ink inline-flex items-center gap-1.5 flex-1 justify-center" style="background-color: ${idea.bgColor};">
+                      <svg class="icon-chat w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                      <span>Comments</span>
+                    </button>
+                    ${
+                      res.total > 0
+                        ? `<button type="button" data-open-sub="resources" data-id="${idea.id}" class="open-sub-btn clay-btn bg-[#F4F1EA] px-3.5 py-2 font-mono text-xs font-semibold text-ink inline-flex items-center gap-1.5 flex-1 justify-center">
+                             <svg class="icon-folder w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                             <span>Resources (${res.total})</span>
+                           </button>`
+                        : ""
+                    }
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        gsap.fromTo(
+          graveyardStage.querySelectorAll("article"),
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.25, stagger: 0.035, ease: "power2.out", force3D: true }
+        );
+
+        graveyardStage.querySelectorAll(".graveyard-card-trigger").forEach((card) => {
+          card.addEventListener("click", () => openGraveyardIdea(card.dataset.cardId, "comments"));
+        });
+
+        graveyardStage.querySelectorAll(".open-sub-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openGraveyardIdea(btn.dataset.id, btn.dataset.openSub);
+          });
+        });
+
+        return;
+      }
+
+      // STATE B: Shrunk Other Profile Cards + Expanded Proper Profile Page (Separated Sections)
+      graveyardResetBtn.classList.remove("hidden");
+      const activeIdea = ideas.find((i) => i.id === activeGraveyardId);
+      const activeRes = getProjectResources(activeIdea);
+      if (activeRes.total === 0 && activeGraveyardSubTab === "resources") {
+        activeGraveyardSubTab = "comments";
+      }
+      const others = ideas.filter((i) => i.id !== activeGraveyardId);
+
+      graveyardStage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <!-- Shrunk Other Profiles -->
+          <div class="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-2.5 order-2 lg:order-1">
+            ${others.map((idea) => `
+              <button
+                type="button"
+                data-switch-id="${idea.id}"
+                class="switch-idea-btn clay-card clay-hover p-3 sm:p-3.5 text-left cursor-pointer border border-ink/10 flex items-center gap-2.5"
+              >
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0" style="background-color: ${idea.bgColor};">
+                  ${idea.avatarUrl ? `<img src="${esc(idea.avatarUrl)}" alt="" class="w-full h-full object-cover rounded-xl" />` : `<span class="icon-pop">${esc(idea.avatarEmoji || "🪦")}</span>`}
+                </div>
+                <div class="min-w-0">
+                  <div class="font-mono text-[10px] font-semibold text-muted truncate">${esc(idea.tag)}</div>
+                  <div class="font-display font-bold text-xs sm:text-sm text-ink leading-snug truncate">${esc(idea.title)}</div>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- Expanded Individual Profile (Each Section Clearly Separate) -->
+          <div class="lg:col-span-8 space-y-4 order-1 lg:order-2" id="expanded-profile-view">
+            <!-- SECTION 1: PROFILE HEADER CARD -->
+            <section class="clay-card overflow-hidden border border-ink/10">
+              <div class="h-20 px-5 pt-3 flex items-start justify-between" style="background-color: ${activeIdea.bgColor};">
+                <span class="font-mono text-xs font-bold px-3 py-1 rounded-full text-ink" style="background-color: ${activeIdea.badgeColor};">
+                  ${esc(activeIdea.year)} • ${esc(activeIdea.tag)}
+                </span>
+                <button type="button" id="close-expanded-btn" class="clay-btn bg-white px-3.5 py-1.5 font-mono text-xs font-semibold text-ink inline-flex items-center gap-1.5">
+                  <svg class="icon-min w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <span>Minimize</span>
+                </button>
+              </div>
+              <div class="px-5 sm:px-6 pb-5">
+                <div class="flex flex-col sm:flex-row sm:items-end gap-4 -mt-10 mb-3">
+                  ${getGraveyardAvatarMarkup(activeIdea, "w-20 h-20")}
+                  <div class="pt-1 sm:pt-8">
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink leading-tight">${esc(activeIdea.title)}</h2>
+                    <div class="font-mono text-xs text-muted mt-0.5">${esc(activeIdea.handle || "@" + activeIdea.id)} • Archived Project Profile</div>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm text-ink/85 leading-relaxed">${esc(activeIdea.shortSummary)}</p>
+                ${
+                  activeRes.liveUrl
+                    ? `<div class="pt-3">
+                         <a data-smooth-ext href="${esc(activeRes.liveUrl)}" target="_blank" rel="noopener noreferrer" class="clay-btn px-4 py-2 font-mono text-xs font-bold text-ink inline-flex items-center gap-2" style="background-color: #FFC900;">
+                           <svg class="icon-pop w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                           <span>Preview Live Site</span>
+                         </a>
+                       </div>`
+                    : ""
+                }
+              </div>
+            </section>
+
+            <!-- SECTION 2: POST-MORTEM BREAKDOWN (SEPARATE CARDS) -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="clay-card p-5 border border-ink/10 space-y-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0" style="background-color: ${activeIdea.bgColor};">
+                    <svg class="icon-pop w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  </span>
+                  <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-ink">Why It Failed</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-ink/85 leading-relaxed">${esc(activeIdea.whyFailed)}</p>
+              </div>
+
+              <div class="clay-card p-5 border border-ink/10 space-y-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0" style="background-color: ${activeIdea.badgeColor};">
+                    <svg class="icon-pop w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                  </span>
+                  <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-ink">What Happened</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-ink/85 leading-relaxed">${esc(activeIdea.whatHappened)}</p>
+              </div>
+            </section>
+
+            <!-- SECTION 3: OPINION PROMPT CARD -->
+            <section class="clay-solid p-4 sm:p-5 border border-ink/10 flex items-start gap-3" style="background-color: ${activeIdea.bgColor};">
+              <span class="w-8 h-8 rounded-xl bg-white flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="icon-chat w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <div class="space-y-0.5">
+                <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-ink/70">What’s Your Opinion On It?</div>
+                <p class="text-xs sm:text-sm font-semibold text-ink">${esc(activeIdea.opinionPrompt)}</p>
+              </div>
+            </section>
+
+            <!-- SECTION 4: DISCUSSION & RESOURCES CARD -->
+            <section class="clay-card p-5 sm:p-6 border border-ink/10 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-ink/10">
+                <div class="flex items-center gap-2">
+                  <button type="button" data-sub="comments" class="sub-tab-btn clay-btn px-4 py-2 font-mono text-xs font-bold inline-flex items-center gap-1.5 ${activeGraveyardSubTab === "comments" ? "bg-ink text-white" : "bg-[#F4F1EA] text-ink"}">
+                    <svg class="icon-chat w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Comments</span>
+                  </button>
+                  ${
+                    activeRes.total > 0
+                      ? `<button type="button" data-sub="resources" class="sub-tab-btn clay-btn px-4 py-2 font-mono text-xs font-bold inline-flex items-center gap-1.5 ${activeGraveyardSubTab === "resources" ? "bg-ink text-white" : "bg-[#F4F1EA] text-ink"}">
+                           <svg class="icon-folder w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                           <span>Resources (${activeRes.total})</span>
+                         </button>`
+                      : ""
+                  }
+                </div>
+              </div>
+
+              <!-- Dynamic Drawer Body -->
+              <div id="graveyard-drawer-body"></div>
+            </section>
+          </div>
+        </div>
+      `;
+
+      gsap.fromTo(
+        document.getElementById("expanded-profile-view"),
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.28, ease: "power2.out", force3D: true }
+      );
+
+      // Populate Drawer (Comments OR Project Resources)
+      const drawer = document.getElementById("graveyard-drawer-body");
+      if (activeGraveyardSubTab === "resources" && activeRes.total > 0) {
+        const { liveUrl, links, images } = activeRes;
+        const hasAnyLink = Boolean(liveUrl) || links.length > 0;
+
+        function getResourceBtnLogo(label, url) {
+          const lower = (label + " " + url).toLowerCase();
+          if (lower.includes("github")) {
+            return `<span class="w-7 h-7 rounded-lg bg-ink text-white flex items-center justify-center shrink-0">
+                      <svg class="icon-pop w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    </span>`;
+          }
+          return `<span class="w-7 h-7 rounded-lg bg-white flex items-center justify-center shrink-0 border border-ink/10">
+                    <svg class="icon-pop w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  </span>`;
+        }
+
+        let imagesHTML = "";
+        if (images.length === 1) {
+          const img = images[0];
+          imagesHTML = `
+            <div>
+              <h3 class="font-display font-bold text-sm sm:text-base text-ink mb-2.5">Snapshot</h3>
+              <button type="button" id="open-single-img-btn" class="clay-photo-frame w-full max-w-sm text-left cursor-pointer border-0">
+                <img src="${esc(img.url)}" alt="${esc(img.title || activeIdea.title)}" class="w-full h-44 object-cover rounded-[16px]" />
+                <div class="font-display font-bold text-xs text-ink px-2 pt-2 pb-0.5">${esc(img.title || "View Picture")}</div>
+              </button>
+            </div>
+          `;
+        } else if (images.length > 1) {
+          imagesHTML = `
+            <div>
+              <h3 class="font-display font-bold text-sm sm:text-base text-ink mb-2.5">Snapshots Folder</h3>
+              <button type="button" id="open-folder-carousel-btn" class="clay-solid clay-hover w-full sm:max-w-md p-4 text-left cursor-pointer border border-ink/10 flex items-center justify-between gap-4" style="background-color: ${activeIdea.bgColor};">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shrink-0 shadow-sm">
+                    <svg class="icon-folder w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-sm text-ink truncate">Project Pictures (${images.length})</div>
+                    <div class="font-mono text-[11px] text-ink/70">Click to open gallery carousel</div>
+                  </div>
+                </div>
+                <div class="flex -space-x-2 shrink-0">
+                  ${images.slice(0, 3).map((im) => `
+                    <img src="${esc(im.url)}" alt="" class="w-9 h-9 rounded-lg object-cover border-2 border-white shadow-sm" />
+                  `).join("")}
+                </div>
+              </button>
+            </div>
+          `;
+        }
+
+        drawer.innerHTML = `
+          <div class="space-y-4">
+            <!-- Product Logo & Identity Bar inside Resources -->
+            <div class="rounded-2xl p-3.5 border border-ink/10 flex items-center gap-3.5" style="background-color: ${activeIdea.bgColor}55;">
+              ${getGraveyardAvatarMarkup(activeIdea, "w-12 h-12")}
+              <div class="min-w-0">
+                <div class="font-display font-bold text-sm sm:text-base text-ink truncate">${esc(activeIdea.title)}</div>
+                <div class="font-mono text-[11px] text-muted truncate">${esc(activeIdea.year)} • ${esc(activeIdea.tag)} Resources</div>
+              </div>
+            </div>
+
+            ${
+              hasAnyLink
+                ? `<div>
+                     <h3 class="font-display font-bold text-sm sm:text-base text-ink mb-2.5">Links &amp; Live Demo</h3>
+                     <div class="flex flex-wrap gap-3">
+                       ${
+                         liveUrl
+                           ? `<a data-smooth-ext href="${esc(liveUrl)}" target="_blank" rel="noopener noreferrer" class="clay-btn pl-2 pr-4 py-2 font-mono text-xs font-bold text-ink inline-flex items-center gap-2.5" style="background-color: #FFC900;">
+                                <span class="w-7 h-7 rounded-lg bg-white flex items-center justify-center shrink-0 overflow-hidden border border-ink/10">
+                                  ${activeIdea.avatarUrl
+                                    ? `<img src="${esc(activeIdea.avatarUrl)}" alt="" class="w-full h-full object-cover" />`
+                                    : `<svg class="icon-pop w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`}
+                                </span>
+                                <span>Live Site</span>
+                                <svg class="icon-ext w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                              </a>`
+                           : ""
+                       }
+                       ${links.map((lk) => `
+                         <a data-smooth-ext href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer" class="clay-btn bg-[#F4F1EA] pl-2 pr-4 py-2 font-mono text-xs font-bold text-ink inline-flex items-center gap-2.5">
+                           ${getResourceBtnLogo(lk.label, lk.url)}
+                           <span>${esc(lk.label)}</span>
+                           <svg class="icon-ext w-3.5 h-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                         </a>
+                       `).join("")}
+                     </div>
+                   </div>`
+                : ""
+            }
+            ${imagesHTML}
+          </div>
+        `;
+
+        document.getElementById("open-single-img-btn")?.addEventListener("click", () => openImageCarousel(images, 0));
+        document.getElementById("open-folder-carousel-btn")?.addEventListener("click", () => openImageCarousel(images, 0));
+      } else {
+        drawer.innerHTML = `
+          <div class="space-y-3">
+            <div class="rounded-xl bg-[#D8E3FA]/55 border border-ink/10 px-3.5 py-2.5 flex items-center gap-2.5 text-xs text-ink/85">
+              <svg class="icon-pop w-4 h-4 shrink-0 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Connecting with <strong>GitHub</strong> for comments is completely safe — your GitHub profile will appear here alongside your comment.</span>
+            </div>
+            <div id="graveyard-giscus-box"></div>
+          </div>
+        `;
+        mountGiscus(document.getElementById("graveyard-giscus-box"), activeIdea.giscusTerm);
+      }
+
+      // Bind Controls
+      document.getElementById("close-expanded-btn").addEventListener("click", () => {
+        activeGraveyardId = null;
+        renderGraveyard();
+      });
+
+      graveyardStage.querySelectorAll(".switch-idea-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openGraveyardIdea(btn.dataset.switchId, activeGraveyardSubTab));
+      });
+
+      graveyardStage.querySelectorAll(".sub-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeGraveyardSubTab = btn.dataset.sub;
+          renderGraveyard();
+        });
+      });
+
+      graveyardStage.querySelectorAll(".engine-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCommentEngine = btn.dataset.engine;
+          renderGraveyard();
+        });
+      });
+    }
+
+    graveyardResetBtn.addEventListener("click", () => {
+      activeGraveyardId = null;
+      renderGraveyard();
+    });
+
+    // =========================================================================
+    // 9. RENDER INDIEMONIAL (CLEAN HERO + 4 BIGGER FEATURE BOXES)
+    // =========================================================================
+    function renderProduct() {
+      const prod = DATA.product;
+      const el = document.getElementById("product-content");
+
+      const logoContent = prod.logoUrl
+        ? `<img src="${esc(prod.logoUrl)}" alt="${esc(prod.name)} Logo" class="w-full h-full object-contain rounded-[14px]" />`
+        : `<svg class="icon-pop w-10 h-10" viewBox="0 0 40 40" fill="none">
+             <rect x="4" y="4" width="32" height="32" rx="10" fill="#FF90E8"/>
+             <path d="M13 21.5L17.8 26L27.5 14.5" stroke="#1F1E26" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+           </svg>`;
+
+      const highlightIcons = [
+        `<svg class="icon-pop w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`,
+        `<svg class="icon-pop w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-4.35-9.5-8.5A5.5 5.5 0 0 1 12 6.5a5.5 5.5 0 0 1 9.5 6C19 16.65 12 21 12 21Z"/></svg>`,
+        `<svg class="icon-pop w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`,
+        `<svg class="icon-pop w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`
+      ];
+
+      el.innerHTML = `
+        <div class="space-y-5">
+          <!-- Primary Hero Card -->
+          <div class="clay-card p-6 sm:p-8 flex flex-col justify-between gap-5 border border-ink/10">
+            <div class="space-y-4">
+              <!-- White BG 3D Claymorphism Logo + Status -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <div class="clay-photo-frame bg-white w-16 h-16 flex items-center justify-center shrink-0">
+                    ${logoContent}
+                  </div>
+                  <div>
+                    <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full text-ink mb-1" style="background-color: #FFC900;">
+                      <span class="w-2 h-2 rounded-full bg-emerald-600 anim-pulse"></span>
+                      <span>${esc(prod.status)}</span>
+                    </span>
+                    <h1 class="font-display font-bold text-3xl sm:text-4xl text-ink leading-none">${esc(prod.name)}</h1>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <a data-smooth-ext href="${esc(prod.url)}" target="_blank" rel="noopener noreferrer" class="clay-btn bg-ink text-white font-display font-bold text-sm px-5 py-2.5 inline-flex items-center gap-2">
+                    <span>Open indiemonial.co</span>
+                    <svg class="icon-ext w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                  <button type="button" onclick="navigateToId('contact')" class="clay-btn px-4 py-2.5 font-mono text-xs font-bold text-ink inline-flex items-center gap-1.5" style="background-color: #FF90E8;">
+                    <svg class="icon-chat w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Share Feedback</span>
+                  </button>
+                </div>
+              </div>
+
+              <p class="text-base sm:text-lg font-bold text-ink leading-snug">${esc(prod.tagline)}</p>
+              <p class="text-xs sm:text-sm text-ink/80 leading-relaxed max-w-3xl">${esc(prod.description)}</p>
+            </div>
+          </div>
+
+          <!-- 4 Bigger Feature Boxes -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${prod.highlights.map((h, idx) => `
+              <div class="clay-card clay-hover p-5 sm:p-6 flex flex-col justify-center gap-2.5 border border-ink/10">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl bg-[#FF90E8]/35 flex items-center justify-center shrink-0">
+                    ${highlightIcons[idx % highlightIcons.length]}
+                  </span>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-ink leading-tight">${esc(h.title)}</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">${esc(h.desc)}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. RENDER SKILLS (REDESIGNED WITH ANIMATED CATEGORY & ITEM ICONS)
+    // =========================================================================
+    function getSkillCategoryIcon(iconKey) {
+      switch (iconKey) {
+        case "frontend":
+          return `<svg class="icon-pop w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="m9 15-2-2 2-2"/><path d="m15 11 2 2-2 2"/></svg>`;
+        case "backend":
+          return `<svg class="icon-pop w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>`;
+        case "database":
+          return `<svg class="icon-pop w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`;
+        default:
+          return `<svg class="icon-pop w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>`;
+      }
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById("skills-grid");
+      grid.innerHTML = DATA.skills.map((s) => `
+        <div class="clay-card clay-hover p-5 sm:p-6 space-y-4 border border-ink/10">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm border border-ink/10" style="background-color: ${s.color};">
+                ${getSkillCategoryIcon(s.icon)}
+              </div>
+              <div>
+                <h2 class="font-display font-bold text-base sm:text-lg text-ink leading-tight">${esc(s.group)}</h2>
+                <span class="font-mono text-[11px] text-muted">${s.items.length} tools</span>
+              </div>
+            </div>
+            <svg class="anim-spin-slow w-4 h-4 text-ink/25 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${s.items.map((item) => `
+              <span class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold px-3 py-1.5 rounded-xl text-ink border border-ink/10 transition-transform duration-150 hover:-translate-y-0.5" style="background-color: ${s.color};">
+                <svg class="w-3 h-3 text-ink/70 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>${esc(item)}</span>
+              </span>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 11. RENDER CONTACT (EMAIL, DM ON X, GITHUB)
+    // =========================================================================
+    function renderContact() {
+      const c = DATA.contact;
+      const el = document.getElementById("contact-links");
+      const ctaEl = document.getElementById("contact-cta");
+
+      el.innerHTML = `
+        <a data-smooth-ext href="${esc(c.twitterUrl)}" target="_blank" rel="noopener noreferrer" class="clay-card clay-hover p-5 flex items-center justify-between gap-3 border border-ink/10">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-ink text-white flex items-center justify-center shrink-0">
+              <svg class="icon-pop w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-sm text-ink">X (Twitter)</div>
+              <div class="font-mono text-xs text-muted truncate">${esc(c.twitterHandle)}</div>
+            </div>
+          </div>
+          <svg class="icon-ext w-4 h-4 text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+
+        <a data-smooth-ext href="${esc(c.githubUrl)}" target="_blank" rel="noopener noreferrer" class="clay-card clay-hover p-5 flex items-center justify-between gap-3 border border-ink/10">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-[#D8E3FA] text-ink flex items-center justify-center shrink-0">
+              <svg class="icon-pop w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-sm text-ink">GitHub</div>
+              <div class="font-mono text-xs text-muted truncate">${esc(c.githubHandle)}</div>
+            </div>
+          </div>
+          <svg class="icon-ext w-4 h-4 text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+
+        <div class="clay-card clay-hover p-5 flex items-center justify-between gap-2 border border-ink/10">
+          <a href="mailto:${esc(c.email)}" class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-[#CFECE0] text-ink flex items-center justify-center shrink-0">
+              <svg class="icon-pop w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-sm text-ink">Email</div>
+              <div class="font-mono text-xs text-muted truncate">${esc(c.email)}</div>
+            </div>
+          </a>
+          <button type="button" id="copy-email-btn" class="clay-btn bg-[#F4F1EA] px-2.5 py-1.5 font-mono text-[11px] font-bold text-ink shrink-0">
+            Copy
+          </button>
+        </div>
+      `;
+
+      ctaEl.innerHTML = `
+        <div class="clay-card p-6 sm:p-8 border border-ink/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="font-display font-bold text-lg sm:text-xl text-ink">Want to talk directly?</h2>
+            <p class="text-xs sm:text-sm text-muted">Send a quick DM on X or drop an email to <span class="font-mono font-semibold text-ink">${esc(c.email)}</span>.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a data-smooth-ext href="${esc(c.twitterUrl)}" target="_blank" rel="noopener noreferrer" class="clay-btn bg-ink text-white font-display font-bold text-sm px-5 py-2.5 inline-flex items-center gap-2">
+              <svg class="icon-pop w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <span>DM on X</span>
+            </a>
+            <a href="mailto:${esc(c.email)}" class="clay-btn px-5 py-2.5 font-display font-bold text-sm text-ink inline-flex items-center gap-2" style="background-color: #FFC900;">
+              <svg class="icon-pop w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>Send Email</span>
+            </a>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("copy-email-btn").addEventListener("click", () => {
+        navigator.clipboard?.writeText(c.email);
+        showToast(`${c.email} copied`);
+      });
+    }
+
+    // Boot
+    document.addEventListener("DOMContentLoaded", () => {
+      renderIntro();
+      renderGraveyard();
+      renderProduct();
+      renderSkills();
+      renderContact();
+      updateNextTabButton();
+      // Position walking person cleanly on Tab 0 after layout settles
+      requestAnimationFrame(() => updateStoryBar(0, 0, true));
+    });
+  </script>
+</body>
+</html>
