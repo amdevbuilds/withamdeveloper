@@ -7,7 +7,7 @@
 window.PORTFOLIO_DATA = {
   // 1. GISCUS CONFIG (Used for Contact Messages & optional Graveyard GitHub tab)
   giscus: {
-    repo: "MateenSohail-coder/withamdeveloper",
+    repo: "amdevbuilds/withamdeveloper",
     repoId: "R_kgDOWD_Zhg",
     category: "General",
     categoryId: "DIC_kwDOWD_Zhs4DMeKz",
